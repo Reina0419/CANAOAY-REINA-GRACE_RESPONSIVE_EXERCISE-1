@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .header {
+      background-color: #f8c8dc;
+      color: black;
+      padding: 25px;
+      text-align: center;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: bold;
+    }
+    .header p {
+      margin: 5px 0 0 0;
+      font-size: 16px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .menu {
+      flex: 20%;
+      background-color: #f1f1f1;
+      padding: 15px;
+    }
+    .menu ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    .menu ul li {
+      margin-bottom: 10px;
+    }
+    .menu ul li button {
+      width: 100%;
+      padding: 10px;
+      background-color: #e0e0e0;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .menu ul li button:hover {
+      background-color: #f8c8dc;
+    }
+    .main {
+      flex: 60%;
+      background-color: #ffffff;
+      padding: 15px;
+    }
+    .main section {
+      display: none;
+    }
+    .main section.active {
+      display: block;
+    }
+    .main h1 {
+      color: #d36c92;
+      font-size: 24px;
+      border-bottom: 2px solid #d36c92;
+      padding-bottom: 5px;
+    }
+    .right {
+      flex: 20%;
+      background-color: #f1f1f1;
+      padding: 15px;
+    }
+    .footer {
+      background-color: #f8c8dc;
+      color: black;
+      text-align: center;
+      padding: 10px;
+      margin-top: auto;
+      font-weight: bold;
+    }
+    h2 {
+      color: #d36c92;
+      font-size: 20px;
+    }
+
+.row {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+@media screen and (max-width: 1024px) {
+  .row {
+    flex-wrap: nowrap;
+  }
+  .menu { flex: 25%; }
+  .main2 { flex: 50%; }
+  .right { flex: 25%; }
+}
+
+@media screen and (max-width: 600px) {
+  .row {
+    flex-wrap: wrap;
+    flex-direction: column;
+  }
+  .menu, .main2, .right {
+    flex: 100%;
+  }
+  .header2 h1 {
+    font-size: 24px;
+  }
+  .header2 p, p {
+    font-size: 14px;
+  }
+}
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>My Personal Information Page</h1>
+  <p>Personal Portfolio of Reina Grace</p>
+</div>
+
+<div class="row">
+  <div class="menu">
+    <ul>
+      <li><button onclick="showSection('about')">About Me</button></li>
+      <li><button onclick="showSection('hobbies')">Hobbies</button></li>
+      <li><button onclick="showSection('skills')">Skills</button></li>
+      <li><button onclick="showSection('education')">Education</button></li>
+      <li><button onclick="showSection('contact')">Contact</button></li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <section id="about" class="active">
+      <h1>About Me</h1>
+      <p>Hello! I am <b>Reina Grace</b>, 19 years old from Ilocos Sur.  
+      I am an ambivert, soft-hearted, and I love both cats and dogs.</p>
+    </section>
+
+    <section id="hobbies">
+      <h1>Hobbies</h1>
+      <p>Reading, listening to music, taking care of pets.</p>
+    </section>
+
+    <section id="skills">
+      <h1>Skills</h1>
+      <p> Editing and Writing Stories </p>
+    </section>
+
+    <section id="education">
+      <h1>Education</h1>
+      <p><b>Elementary:</b> Nalvo Elementary School, 2017</p>
+      <p><b>High School:</b> Santa Maria National High School, 2021 </p>
+      <p><b>Senior High School:</b> General Academic Strand-SMNHS, 2023</p>
+      <p><b>College:</b> Ilocos Sur Polytechnic State College, BS in Information Systems</p>
+    </section>
+
+    <section id="contact">
+      <h1>Contact</h1>
+      <p>Email: canaoayreinagrace@gmail.com</p>
+      <p>Facebook: Reina Grace Nepomuceno Canaoay</p>
+      <p>Phone: 0953-035-9999</p>
+    </section>
+  </div>
+
+  <div class="right">
+    <h2>Quick Access</h2>
+    <p><b>Name:</b> Reina Grace Canaoay</p>
+    <p><b>Course:</b> BS in Information Systems</p>
+    <p><b>Email:</b> canaoayreinagrace@gmail.com</p>
+  </div>
+</div>
+
+<div class="footer">
+  <p>Created by Reina Grace Canaoay</p>
+</div>
+
+<script>
+  function showSection(sectionId) {
+    document.querySelectorAll('.main section').forEach(sec => {
+      sec.classList.remove('active');
+    });
+    document.getElementById(sectionId).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
